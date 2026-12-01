@@ -28,6 +28,12 @@ describe("scheduled articles", () => {
     expect(publishedArticles(at("2026-11-10T08:00:00+04:00"))[0].slug).toBe("grounded-genai-enterprise-knowledge");
   });
 
+  it("holds the pilot-to-production article until 3 Dec, 08:00 Gulf time", () => {
+    const slug = "agentic-ai-strategy-pilot-to-production";
+    expect(publishedArticles(at("2026-12-03T07:59:00+04:00")).map((a) => a.slug)).not.toContain(slug);
+    expect(publishedArticles(at("2026-12-03T08:00:00+04:00"))[0].slug).toBe(slug);
+  });
+
   it("never names clients or project specifics", () => {
     const text = JSON.stringify(scheduledArticles).toLowerCase();
     for (const banned of ["etisalat", "e&", "eand", "du telecom", "fab", "aldar", "enec", "etihad", "aed ", "1,000 bots", "900+", "rakbank", "dp world", "emirates nbd"]) {

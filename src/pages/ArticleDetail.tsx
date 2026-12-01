@@ -7,6 +7,9 @@ import { eventHref, events } from '@/data/events'
 import PageLoader from '@/components/PageLoader'
 import NotFound from './NotFound'
 
+// **bold** inside article text
+const rich = (s: string) => s.split('**').map((t, i) => (i % 2 ? <strong key={i} className="font-semibold text-white">{t}</strong> : t))
+
 export default function ArticleDetail() {
   const { slug = '' } = useParams()
   // The server returns NOT_FOUND until the article's publish time, so early links show a 404.
@@ -43,8 +46,23 @@ export default function ArticleDetail() {
         <div className="container-xl section-y-sm max-w-3xl">
           {a.body.map((b, i) =>
             'h' in b ? <h2 key={i} className="mb-4 mt-12 font-display text-[clamp(22px,2.2vw,28px)] font-semibold text-white first:mt-0">{b.h}</h2>
-            : 'p' in b ? <p key={i} className="mb-5 text-[17px] leading-[1.75] text-white/75">{b.p}</p>
-            : 'ul' in b ? <ul key={i} className="mb-6 space-y-2.5 pl-5 text-[16.5px] leading-relaxed text-white/75 marker:text-brand-red [list-style:disc]">{b.ul.map((li) => <li key={li}>{li}</li>)}</ul>
+            : 'p' in b ? <p key={i} className="mb-5 text-[17px] leading-[1.75] text-white/75">{rich(b.p)}</p>
+            : 'ul' in b ? <ul key={i} className="mb-6 space-y-2.5 pl-5 text-[16.5px] leading-relaxed text-white/75 marker:text-brand-red [list-style:disc]">{b.ul.map((li) => <li key={li}>{rich(li)}</li>)}</ul>
+            : 'ol' in b ? <ol key={i} className="mb-6 space-y-2.5 pl-5 text-[16.5px] leading-relaxed text-white/75 marker:font-mono marker:text-brand-red [list-style:decimal]">{b.ol.map((li) => <li key={li}>{rich(li)}</li>)}</ol>
+            : 'table' in b ? (
+              <div key={i} className="mb-8 overflow-x-auto">
+                <table className="w-full min-w-[520px] border-collapse text-left text-[15px] leading-relaxed text-white/75">
+                  <thead><tr>{b.table.head.map((c) => <th key={c} scope="col" className="border-b border-white/20 px-3 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-white">{c}</th>)}</tr></thead>
+                  <tbody>{b.table.rows.map((r) => <tr key={r[0]}>{r.map((c, j) => j === 0 ? <th key={j} scope="row" className="border-b border-white/10 px-3 py-3 align-top font-semibold text-white">{c}</th> : <td key={j} className="border-b border-white/10 px-3 py-3 align-top">{c}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+            )
+            : 'takeaways' in b ? (
+              <aside key={i} className="mb-10 border-l-2 border-brand-red bg-white/[0.04] p-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-red">Key takeaways</p>
+                <ul className="mt-4 space-y-2.5 pl-5 text-[16px] leading-relaxed text-white/85 marker:text-brand-red [list-style:disc]">{b.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
+              </aside>
+            )
             : <blockquote key={i} className="my-10 border-l-2 border-brand-red pl-6 font-display text-[clamp(20px,2vw,26px)] leading-snug text-white">{b.quote}</blockquote>
           )}
 
