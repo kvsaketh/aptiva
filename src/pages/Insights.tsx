@@ -280,11 +280,12 @@ function FeaturedHero({ article, rail }: { article: Article; rail: Article[] }) 
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <TiltCard glow="red" max={5} href={article.href ?? '#/insights'} className="group lg:col-span-8">
-            <article className="card-ink relative flex min-h-[420px] flex-col justify-end overflow-hidden p-8 md:p-10">
-              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${article.cover})` }} aria-hidden />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/80 to-ink-900/30" aria-hidden />
-              <div className="absolute inset-0 bg-grad-red opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-30" aria-hidden />
-              <div className="relative z-10">
+            <article className="card-ink relative flex h-full flex-col overflow-hidden">
+              {/* Picture above the text, not behind it, so nothing in a photo is covered. */}
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${article.cover})` }} aria-hidden />
+              </div>
+              <div className="relative z-10 p-8 md:p-10">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
                   <span className="bg-brand-red/15 px-2.5 py-1 text-brand-red">{article.category}</span>
                   <span>{article.date}</span>

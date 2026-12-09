@@ -34,6 +34,13 @@ describe("scheduled articles", () => {
     expect(publishedArticles(at("2026-12-03T08:00:00+04:00"))[0].slug).toBe(slug);
   });
 
+  it("publishes the Etisalat recognition news on 9 Dec, with photos that exist", async () => {
+    const { existsSync } = await import("node:fs");
+    const a = publishedArticles(at("2026-12-09T08:00:00+04:00"))[0];
+    expect(a.slug).toBe("aptiva-recognised-by-etisalat");
+    for (const b of a.body) if ("img" in b) expect(existsSync(`public${b.img.src}`), b.img.src).toBe(true);
+  });
+
   it("never names clients or project specifics", () => {
     const text = JSON.stringify(scheduledArticles).toLowerCase();
     for (const banned of ["etisalat", "e&", "eand", "du telecom", "fab", "aldar", "enec", "etihad", "aed ", "1,000 bots", "900+", "rakbank", "dp world", "emirates nbd"]) {

@@ -23,7 +23,6 @@ export default function ArticleDetail() {
   return (
     <div>
       <section className="surface-ink-raised grain relative overflow-hidden pb-14 pt-36 md:pt-40">
-        <div className="absolute inset-0 bg-cover bg-center opacity-[0.16]" style={{ backgroundImage: `url(${a.cover})` }} aria-hidden />
         <Aurora />
         <GridBackdrop />
         <Grain />
@@ -43,6 +42,11 @@ export default function ArticleDetail() {
       </section>
 
       <article className="surface-ink-flat relative">
+        {/* The cover is shown whole, never cropped or dimmed, so photos and their text stay readable. */}
+        <figure className="container-xl max-w-4xl pt-10 md:pt-14">
+          <img src={a.cover} alt={a.coverAlt ?? ''} className="h-auto w-full" />
+          {a.coverCaption && <figcaption className="mt-3 text-[13px] leading-relaxed text-white/50">{a.coverCaption}</figcaption>}
+        </figure>
         <div className="container-xl section-y-sm max-w-3xl">
           {a.body.map((b, i) =>
             'h' in b ? <h2 key={i} className="mb-4 mt-12 font-display text-[clamp(22px,2.2vw,28px)] font-semibold text-white first:mt-0">{b.h}</h2>
@@ -62,6 +66,12 @@ export default function ArticleDetail() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-red">Key takeaways</p>
                 <ul className="mt-4 space-y-2.5 pl-5 text-[16px] leading-relaxed text-white/85 marker:text-brand-red [list-style:disc]">{b.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
               </aside>
+            )
+            : 'img' in b ? (
+              <figure key={i} className="my-10">
+                <img src={b.img.src} alt={b.img.alt} loading="lazy" className="h-auto w-full" />
+                {b.img.caption && <figcaption className="mt-3 text-[13px] leading-relaxed text-white/50">{b.img.caption}</figcaption>}
+              </figure>
             )
             : <blockquote key={i} className="my-10 border-l-2 border-brand-red pl-6 font-display text-[clamp(20px,2vw,26px)] leading-snug text-white">{b.quote}</blockquote>
           )}

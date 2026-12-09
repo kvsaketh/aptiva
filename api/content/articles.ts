@@ -14,6 +14,7 @@ export type Block =
   | { table: { head: string[]; rows: string[][] } }
   | { takeaways: string[] }
   | { quote: string }
+  | { img: { src: string; alt: string; caption?: string } }
 
 export type ScheduledArticle = {
   slug: string
@@ -24,6 +25,9 @@ export type ScheduledArticle = {
   readTime: string
   author: string
   cover: string
+  /** Describe the cover when it is a real photo; leave out for decorative art. */
+  coverAlt?: string
+  coverCaption?: string
   publishAt: string
   /** id from src/data/events.ts, to cross-link the article and the event */
   eventId?: string
@@ -33,6 +37,7 @@ export type ScheduledArticle = {
 import { backlogA } from './backlog-a'
 import { backlogB } from './backlog-b'
 import { backlogC } from './backlog-c'
+import { news } from './news'
 
 const AUTHOR = 'Aptiva AI & Automation Practice'
 
@@ -333,7 +338,7 @@ export const scheduledArticles: ScheduledArticle[] = [...backlogA, ...backlogB, 
 
 /** Articles whose publish time has passed, newest first. */
 export function publishedArticles(now = Date.now()) {
-  return scheduledArticles
+  return [...scheduledArticles, ...news]
     .filter((a) => new Date(a.publishAt).getTime() <= now)
     .sort((a, b) => new Date(b.publishAt).getTime() - new Date(a.publishAt).getTime())
 }
