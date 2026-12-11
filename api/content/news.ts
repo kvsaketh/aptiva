@@ -14,13 +14,17 @@ export const news: ScheduledArticle[] = [
     tags: ['News', 'Partnership', 'UiPath'],
     readTime: '2 min read',
     author: 'Aptiva Technologies',
-    cover: '/news/uipath-recognition-1.jpg',
-    coverAlt: 'UiPath and Aptiva Technologies colleagues stand with the Partner Recognition award in front of a UiPath, Aptiva Technologies and GITEX Global screen.',
-    coverCaption: 'UiPath and Aptiva Technologies teams with the Partner Recognition award at GITEX Global.',
+    cover: '/news/uipath-recognition-cover.jpg',
+    coverAlt: 'The UiPath Partner Recognition award for Accelerating Innovation in Telecommunications, beside photos of the Aptiva Technologies and UiPath teams at GITEX Global.',
+    coverCaption: 'UiPath Partner Recognition for Accelerating Innovation in Telecommunications, presented at GITEX Global.',
     publishAt: '2026-12-11T16:00:00+05:30',
     body: [
       { p: 'We are delighted to share that Aptiva Technologies has been recognised by UiPath for **Accelerating Innovation in Telecommunications**, with a Partner Recognition award presented at GITEX Global.' },
       { p: 'It was a proud moment for our team as Bader received the award in the presence of colleagues from both UiPath and Aptiva Technologies, celebrating our shared commitment to innovation, collaboration and customer success.' },
+      { img: {
+        src: '/news/uipath-recognition-1.jpg',
+        alt: 'UiPath and Aptiva Technologies colleagues stand with the Partner Recognition award in front of a UiPath, Aptiva Technologies and GITEX Global screen.',
+      } },
       { img: {
         src: '/news/uipath-recognition-2.jpg',
         alt: 'Two men hold the UiPath Partner Recognition certificate, Accelerating Innovation in Telecommunications, at the Aptiva Technologies stand.',
