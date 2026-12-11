@@ -6,6 +6,42 @@ import type { ScheduledArticle } from './articles'
 
 export const news: ScheduledArticle[] = [
   {
+    slug: 'aptiva-recognised-by-uipath',
+    title: 'Aptiva Technologies Recognised by UiPath for Accelerating Innovation in Telecommunications',
+    excerpt:
+      'Aptiva Technologies has been recognised by UiPath for Accelerating Innovation in Telecommunications, with a Partner Recognition award presented at GITEX Global.',
+    category: 'News',
+    tags: ['News', 'Partnership', 'UiPath'],
+    readTime: '2 min read',
+    author: 'Aptiva Technologies',
+    cover: '/news/uipath-recognition-1.jpg',
+    coverAlt: 'UiPath and Aptiva Technologies colleagues stand with the Partner Recognition award in front of a UiPath, Aptiva Technologies and GITEX Global screen.',
+    coverCaption: 'UiPath and Aptiva Technologies teams with the Partner Recognition award at GITEX Global.',
+    publishAt: '2026-12-11T16:00:00+05:30',
+    body: [
+      { p: 'We are delighted to share that Aptiva Technologies has been recognised by UiPath for **Accelerating Innovation in Telecommunications**, with a Partner Recognition award presented at GITEX Global.' },
+      { p: 'It was a proud moment for our team as Bader received the award in the presence of colleagues from both UiPath and Aptiva Technologies, celebrating our shared commitment to innovation, collaboration and customer success.' },
+      { img: {
+        src: '/news/uipath-recognition-2.jpg',
+        alt: 'Two men hold the UiPath Partner Recognition certificate, Accelerating Innovation in Telecommunications, at the Aptiva Technologies stand.',
+      } },
+      { p: 'The telecommunications industry is undergoing a significant transformation. As organisations navigate increasingly complex operations, evolving customer expectations and growing volumes of information, intelligent automation and artificial intelligence are becoming integral to how businesses operate and grow.' },
+      { p: 'At Aptiva Technologies, our focus has always been on understanding these challenges and working closely with our customers to address them through practical, meaningful technology solutions. Our collaboration with UiPath brings together automation capabilities, enterprise expertise and a shared vision for helping organisations work smarter and operate more efficiently.' },
+      { p: 'This recognition is particularly meaningful to us because it reflects the collective efforts of our teams, the confidence our customers place in us and the strength of our partnership with UiPath.' },
+      { img: {
+        src: '/news/uipath-recognition-3.jpg',
+        alt: 'Recognised by UiPath: a collage of the award presentation, the certificate and the team at GITEX Global.',
+      } },
+      { p: 'We sincerely thank the UiPath team for this recognition and their continued collaboration. We also extend our appreciation to our colleagues and customers, whose trust, dedication and support make milestones like these possible.' },
+      { p: 'As we continue to strengthen our capabilities across intelligent automation, agentic automation and enterprise AI, we look forward to creating further opportunities for innovation and delivering lasting value to our customers.' },
+      { img: {
+        src: '/news/uipath-recognition-4.jpg',
+        alt: 'Recognised by UiPath, presented at GITEX Global: Aptiva Technologies award collage.',
+      } },
+      { p: 'A proud milestone for everyone at Aptiva Technologies, and another step forward in our journey together.' },
+    ],
+  },
+  {
     slug: 'aptiva-recognised-by-etisalat',
     title: 'Etisalat recognises Aptiva Technologies as a valued partner',
     excerpt:
