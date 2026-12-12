@@ -1,12 +1,12 @@
 import manifest from '../../public/logos/manifest.json'
 
-export type Brand = { slug: string; name: string; file: string | null; domain: string }
+export type Brand = { slug: string; name: string; file: string | null; domain: string; bg?: 'dark' }
 
-const M = manifest as Record<string, { name: string; file: string | null; domain: string }>
+const M = manifest as Record<string, { name: string; file: string | null; domain: string; bg?: 'dark' }>
 
 export function brand(slug: string): Brand {
   const m = M[slug]
-  return { slug, name: m?.name ?? slug, file: m?.file ?? null, domain: m?.domain ?? '' }
+  return { slug, name: m?.name ?? slug, file: m?.file ?? null, domain: m?.domain ?? '', bg: m?.bg }
 }
 function many(slugs: string[]): Brand[] { return slugs.map(brand) }
 

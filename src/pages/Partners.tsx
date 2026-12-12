@@ -123,7 +123,7 @@ export default function Partners() {
         label="Strategic Partners"
         title="Best-in-class technology, one accountable partner."
         subtitle="Deep technical alliances across cloud, content, AI, automation, cybersecurity and infrastructure — orchestrated into outcomes for the world's most demanding institutions."
-        bgImage="/about-partners.jpg"
+        bgImage="/hero-abstract.jpg"
         crumbs={[{ label: 'Home', href: '#/' }, { label: 'Partners' }]}
         stats={[
           { value: '45+', label: 'Strategic Partners' },
@@ -207,7 +207,7 @@ function EcosystemIntro({ flagship }: { flagship: Brand[] }) {
             <div className="flex flex-col gap-3">
               {flagship.map((b) => (
                 <div key={b.slug} className="flag-item">
-                  <BrandMark brand={b} />
+                  <BrandMark brand={b} fluid />
                 </div>
               ))}
             </div>
@@ -258,7 +258,7 @@ function AllianceDomains() {
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
                       {group.brands.map((b) => (
                         <div key={b.slug} className="dom-brand">
-                          <BrandMark brand={b} theme="light" />
+                          <BrandMark brand={b} theme="light" fluid />
                         </div>
                       ))}
                     </div>

@@ -451,7 +451,7 @@ function ClientStrip() {
         <Reveal stagger=".logo-item" className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {logoSlugs.map((slug) => (
             <div key={slug} className="logo-item">
-              <BrandMark brand={brand(slug)} theme="light" />
+              <BrandMark brand={brand(slug)} theme="light" fluid />
             </div>
           ))}
         </Reveal>

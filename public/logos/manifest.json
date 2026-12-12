@@ -1,17 +1,17 @@
 {
   "etisalat": {
     "name": "Etisalat (e&)",
-    "file": "/logos/etisalat.png",
+    "file": "/logos/etisalat.svg",
     "domain": "eand.com"
   },
   "fab": {
     "name": "First Abu Dhabi Bank",
-    "file": "/logos/fab.png",
+    "file": "/logos/fab.svg",
     "domain": "bankfab.com"
   },
   "det": {
     "name": "Dubai Economy & Tourism",
-    "file": "/logos/det.png",
+    "file": "/logos/det.svg",
     "domain": "visitdubai.com"
   },
   "aldar": {
@@ -21,22 +21,22 @@
   },
   "enec": {
     "name": "Emirates Nuclear Energy",
-    "file": null,
+    "file": "/logos/enec.svg",
     "domain": "enec.gov.ae"
   },
   "etihad-rail": {
     "name": "Etihad Rail",
-    "file": "/logos/etihad-rail.png",
+    "file": "/logos/etihad-rail.svg",
     "domain": "etihadrail.ae"
   },
   "daman": {
     "name": "Daman Health",
-    "file": "/logos/daman.png",
+    "file": "/logos/daman.svg",
     "domain": "damanhealth.ae"
   },
   "mashreq": {
     "name": "Mashreq Bank",
-    "file": "/logos/mashreq.png",
+    "file": "/logos/mashreq.svg",
     "domain": "mashreq.com"
   },
   "rakbank": {
@@ -47,16 +47,18 @@
   "nbf": {
     "name": "National Bank of Fujairah",
     "file": "/logos/nbf.png",
-    "domain": "nbf.ae"
+    "domain": "nbf.ae",
+    "bg": "dark"
   },
   "oab": {
     "name": "Oman Arab Bank",
-    "file": null,
-    "domain": "oman-arabbank.com"
+    "file": "/logos/oab.png",
+    "domain": "oman-arabbank.com",
+    "bg": "dark"
   },
   "im-bank": {
     "name": "I&M Bank",
-    "file": "/logos/im-bank.png",
+    "file": null,
     "domain": "imbankgroup.com"
   },
   "dtb": {
@@ -66,18 +68,20 @@
   },
   "dahabshiil": {
     "name": "Dahabshiil Bank",
-    "file": null,
+    "file": "/logos/dahabshiil.svg",
     "domain": "dahabshiilbank.com"
   },
   "fcb": {
     "name": "First Capital Bank",
-    "file": "/logos/fcb.png",
-    "domain": "firstcapitalbank.co.mw"
+    "file": "/logos/fcb.svg",
+    "domain": "firstcapitalbank.co.mw",
+    "bg": "dark"
   },
   "nmb": {
     "name": "NMB Bank",
-    "file": null,
-    "domain": "nmbtz.com"
+    "file": "/logos/nmb.png",
+    "domain": "nmbtz.com",
+    "bg": "dark"
   },
   "samana": {
     "name": "SAMANA Developers",
@@ -96,7 +100,7 @@
   },
   "mof": {
     "name": "UAE Ministry of Finance",
-    "file": "/logos/mof.png",
+    "file": "/logos/mof.svg",
     "domain": "mof.gov.ae"
   },
   "ajman-ded": {
@@ -106,7 +110,7 @@
   },
   "ead": {
     "name": "Environment Agency Abu Dhabi",
-    "file": "/logos/ead.png",
+    "file": "/logos/ead.svg",
     "domain": "ead.gov.ae"
   },
   "dell": {
@@ -116,7 +120,7 @@
   },
   "moro": {
     "name": "MORO HUB",
-    "file": null,
+    "file": "/logos/moro.svg",
     "domain": "morohub.com"
   },
   "liquid": {
@@ -126,12 +130,12 @@
   },
   "microsoft": {
     "name": "Microsoft",
-    "file": "/logos/microsoft.png",
+    "file": "/logos/microsoft.svg",
     "domain": "microsoft.com"
   },
   "aws": {
     "name": "AWS",
-    "file": "/logos/aws.png",
+    "file": "/logos/aws.svg",
     "domain": "aws.amazon.com"
   },
   "google-cloud": {
@@ -141,17 +145,17 @@
   },
   "oracle": {
     "name": "Oracle",
-    "file": "/logos/oracle.png",
+    "file": "/logos/oracle.svg",
     "domain": "oracle.com"
   },
   "ibm": {
     "name": "IBM",
-    "file": "/logos/ibm.png",
+    "file": "/logos/ibm.svg",
     "domain": "ibm.com"
   },
   "opentext": {
     "name": "OpenText",
-    "file": "/logos/opentext.png",
+    "file": "/logos/opentext.svg",
     "domain": "opentext.com"
   },
   "uipath": {
@@ -166,12 +170,12 @@
   },
   "crowdstrike": {
     "name": "CrowdStrike",
-    "file": "/logos/crowdstrike.png",
+    "file": "/logos/crowdstrike.svg",
     "domain": "crowdstrike.com"
   },
   "tenable": {
     "name": "Tenable",
-    "file": "/logos/tenable.png",
+    "file": "/logos/tenable.svg",
     "domain": "tenable.com"
   },
   "trendmicro": {
@@ -191,17 +195,17 @@
   },
   "nintex": {
     "name": "Nintex",
-    "file": "/logos/nintex.png",
+    "file": "/logos/nintex.svg",
     "domain": "nintex.com"
   },
   "automationanywhere": {
     "name": "Automation Anywhere",
-    "file": "/logos/automationanywhere.png",
+    "file": "/logos/automationanywhere.svg",
     "domain": "automationanywhere.com"
   },
   "accenture": {
     "name": "Accenture",
-    "file": null,
+    "file": "/logos/accenture.svg",
     "domain": "accenture.com"
   },
   "infosys": {
@@ -211,17 +215,18 @@
   },
   "quest": {
     "name": "Quest",
-    "file": "/logos/quest.png",
+    "file": "/logos/quest.svg",
     "domain": "quest.com"
   },
   "forescout": {
     "name": "Forescout",
-    "file": "/logos/forescout.png",
-    "domain": "forescout.com"
+    "file": "/logos/forescout.svg",
+    "domain": "forescout.com",
+    "bg": "dark"
   },
   "secureworks": {
     "name": "Secureworks",
-    "file": "/logos/secureworks.png",
+    "file": "/logos/secureworks.svg",
     "domain": "secureworks.com"
   },
   "mirantis": {
@@ -231,7 +236,7 @@
   },
   "ingrammicro": {
     "name": "Ingram Micro",
-    "file": "/logos/ingrammicro.png",
+    "file": "/logos/ingrammicro.svg",
     "domain": "ingrammicro.com"
   },
   "g42": {
@@ -241,12 +246,13 @@
   },
   "varicent": {
     "name": "Varicent",
-    "file": "/logos/varicent.png",
-    "domain": "varicent.com"
+    "file": "/logos/varicent.svg",
+    "domain": "varicent.com",
+    "bg": "dark"
   },
   "microfocus": {
     "name": "OpenText (Micro Focus)",
-    "file": "/logos/microfocus.png",
+    "file": "/logos/microfocus.svg",
     "domain": "microfocus.com"
   },
   "nuix": {
@@ -256,47 +262,49 @@
   },
   "jedox": {
     "name": "Jedox",
-    "file": "/logos/jedox.png",
+    "file": "/logos/jedox.svg",
     "domain": "jedox.com"
   },
   "appdynamics": {
     "name": "AppDynamics",
-    "file": null,
+    "file": "/logos/appdynamics.png",
     "domain": "appdynamics.com"
   },
   "ascertia": {
     "name": "Ascertia",
-    "file": "/logos/ascertia.png",
+    "file": "/logos/ascertia.svg",
     "domain": "ascertia.com"
   },
   "spitch": {
     "name": "Spitch",
-    "file": "/logos/spitch.png",
-    "domain": "spitch.ai"
+    "file": "/logos/spitch.svg",
+    "domain": "spitch.ai",
+    "bg": "dark"
   },
   "unifyapps": {
     "name": "UnifyApps",
-    "file": "/logos/unifyapps.png",
+    "file": "/logos/unifyapps.svg",
     "domain": "unifyapps.com"
   },
   "orbus": {
     "name": "Orbus Software",
-    "file": "/logos/orbus.png",
+    "file": "/logos/orbus.svg",
     "domain": "orbussoftware.com"
   },
   "eccentex": {
     "name": "Eccentex",
-    "file": "/logos/eccentex.png",
-    "domain": "eccentex.com"
+    "file": "/logos/eccentex.svg",
+    "domain": "eccentex.com",
+    "bg": "dark"
   },
   "tungsten": {
     "name": "Tungsten Automation",
-    "file": "/logos/tungsten.png",
+    "file": "/logos/tungsten.svg",
     "domain": "tungstenautomation.com"
   },
   "bureauveritas": {
     "name": "Bureau Veritas",
-    "file": "/logos/bureauveritas.png",
+    "file": "/logos/bureauveritas.svg",
     "domain": "bureauveritas.com"
   }
 }
