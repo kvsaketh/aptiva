@@ -58,7 +58,7 @@
   },
   "im-bank": {
     "name": "I&M Bank",
-    "file": null,
+    "file": "/logos/im-bank.png",
     "domain": "imbankgroup.com"
   },
   "dtb": {
@@ -105,7 +105,7 @@
   },
   "ajman-ded": {
     "name": "Ajman DED",
-    "file": null,
+    "file": "/logos/ajman-ded.png",
     "domain": "ajmanded.gov.ae"
   },
   "ead": {
