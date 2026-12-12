@@ -6,12 +6,12 @@ function Row({ items, reverse }: { items: Brand[]; reverse?: boolean }) {
   const doubled = [...items, ...items]
   return (
     <div
-      className="flex w-max items-center gap-4 marquee-pause"
+      className="flex w-max items-center gap-5 py-3 marquee-pause"
       style={{ animation: `marquee ${reverse ? 46 : 40}s linear infinite ${reverse ? 'reverse' : ''}` }}
     >
       {doubled.map((b, i) => (
         <div key={`${b.slug}-${i}`} className="shrink-0">
-          <BrandMark brand={b} />
+          <BrandMark brand={b} size="lg" />
         </div>
       ))}
     </div>
@@ -45,9 +45,11 @@ export default function ClientLogosMarquee() {
         </p>
       </div>
 
-      <div className="relative space-y-4">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-ink-900 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-ink-900 to-transparent" />
+      {/* Mask fades the rows into the background instead of painting a dark band over the white tiles. */}
+      <div
+        className="space-y-3"
+        style={{ maskImage: 'linear-gradient(to right, transparent, #000 3%, #000 97%, transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, #000 3%, #000 97%, transparent)' }}
+      >
         <div className="overflow-hidden"><Row items={list.slice(0, mid)} /></div>
         <div className="overflow-hidden"><Row items={list.slice(mid)} reverse /></div>
       </div>

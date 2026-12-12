@@ -2,21 +2,28 @@ import { useState } from 'react'
 import type { Brand } from '@/data/brands'
 
 /**
- * Official logo on a fixed-size contrast tile: white for normal logos, ink for
- * white-only (reversed) logos. Black & white at rest, full colour on hover.
+ * Official logo on a white tile, black & white at rest and full colour on hover.
+ * White-only logos (brand.bg === 'dark') are flipped to dark with invert +
+ * hue-rotate(180deg), which keeps their accent colours, so every tile matches.
  * Falls back to the brand name when no logo file exists or it fails to load.
- * `fluid` fills the parent's width (grids); otherwise a fixed tile (rows, marquees).
+ * `fluid` fills the parent's width (grids); `size="lg"` is the larger showcase tile.
  */
-export default function BrandMark({ brand, theme = 'dark', fluid }: { brand: Brand; theme?: 'dark' | 'light'; fluid?: boolean }) {
+export default function BrandMark({ brand, theme = 'dark', fluid, size = 'md' }: {
+  brand: Brand; theme?: 'dark' | 'light'; fluid?: boolean; size?: 'md' | 'lg'
+}) {
   const [broken, setBroken] = useState(false)
   const showImg = brand.file && !broken
-  const ink = brand.bg === 'dark'
-  const edge = theme === 'dark' ? 'border-white/10 hover:border-white/30' : 'border-ink-900/10 hover:border-ink-900/25 hover:shadow-lift-light'
+  const lg = size === 'lg'
+  const edge = theme === 'dark'
+    ? 'border-white/10 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] hover:shadow-[0_18px_40px_-14px_rgba(59,130,246,0.45)]'
+    : 'border-ink-900/10 hover:border-ink-900/20 hover:shadow-lift-light'
+  const box = lg ? 'h-24 px-6 rounded-2xl' : 'h-[72px] px-5 rounded-xl'
+  const width = fluid ? 'w-full' : lg ? 'w-56' : 'w-44'
 
   return (
     <div
       title={brand.name}
-      className={`group/brand flex h-[72px] items-center justify-center border px-5 transition-all duration-400 ${fluid ? 'w-full' : 'w-44'} ${ink ? 'bg-ink-900' : 'bg-white'} ${edge}`}
+      className={`group/brand flex items-center justify-center border bg-white transition-all duration-500 hover:-translate-y-1 ${box} ${width} ${edge}`}
     >
       {showImg ? (
         <img
@@ -24,10 +31,10 @@ export default function BrandMark({ brand, theme = 'dark', fluid }: { brand: Bra
           alt={brand.name}
           loading="lazy"
           onError={() => setBroken(true)}
-          className="max-h-11 max-w-full object-contain opacity-70 grayscale transition-all duration-400 group-hover/brand:opacity-100 group-hover/brand:grayscale-0"
+          className={`${lg ? 'max-h-14' : 'max-h-11'} max-w-full object-contain opacity-80 grayscale transition-all duration-500 group-hover/brand:opacity-100 group-hover/brand:grayscale-0 ${brand.bg === 'dark' ? 'invert hue-rotate-180' : ''}`}
         />
       ) : (
-        <span className={`text-center text-[13px] font-semibold leading-tight tracking-[0.01em] transition-colors ${ink ? 'text-white/70 group-hover/brand:text-white' : 'text-ink-900/60 group-hover/brand:text-ink-900'}`}>
+        <span className="text-center text-[13px] font-semibold leading-tight tracking-[0.01em] text-ink-900/60 transition-colors group-hover/brand:text-ink-900">
           {brand.name}
         </span>
       )}
