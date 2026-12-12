@@ -42,3 +42,4 @@ coverage/
 
 # Oracle SSH private key (never commit)
 oracle/*.key
+.db-heartbeat-state
