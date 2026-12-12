@@ -150,8 +150,8 @@ export default function Footer() {
             © {new Date().getFullYear()} Aptiva Technologies Group · All rights reserved
           </p>
           <div className="flex items-center gap-7">
-            <a href="#" className="text-[12px] text-white/45 transition-colors hover:text-white">Privacy Policy</a>
-            <a href="#" className="text-[12px] text-white/45 transition-colors hover:text-white">Terms of Service</a>
+            <a href="#/privacy" className="text-[12px] text-white/45 transition-colors hover:text-white">Privacy Policy</a>
+            <a href="#/terms" className="text-[12px] text-white/45 transition-colors hover:text-white">Terms of Service</a>
           </div>
         </div>
       </div>

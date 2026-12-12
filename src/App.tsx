@@ -32,6 +32,7 @@ const Contact = lazy(() => import('./pages/Contact'))
 const Admin = lazy(() => import('./pages/Admin'))
 const Login = lazy(() => import('./pages/Login'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Legal = lazy(() => import('./pages/Legal'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -69,6 +70,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/privacy" element={<Legal doc="privacy" />} />
+          <Route path="/terms" element={<Legal doc="terms" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

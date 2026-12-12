@@ -9,16 +9,27 @@ import type { Brand } from '@/data/brands'
  * `fluid` fills the parent's width (grids); `size="lg"` is the larger showcase tile.
  */
 export default function BrandMark({ brand, theme = 'dark', fluid, size = 'md' }: {
-  brand: Brand; theme?: 'dark' | 'light'; fluid?: boolean; size?: 'md' | 'lg'
+  brand: Brand; theme?: 'dark' | 'light'; fluid?: boolean; size?: 'sm' | 'md' | 'lg'
 }) {
   const [broken, setBroken] = useState(false)
+  const [dims, setDims] = useState<{ w: number; h: number } | null>(null)
   const showImg = brand.file && !broken
   const lg = size === 'lg'
+  const sm = size === 'sm'
+  // Optical sizing: every logo gets the same visual area, so wide wordmarks sit
+  // shorter and square marks taller, each capped to the tile's logo box.
+  const [maxW, maxH, area] = sm ? [128, 38, 2100] : lg ? [150, 52, 3400] : [150, 46, 2900]
+  const fit = (ratio: number) => {
+    let h = Math.sqrt(area / ratio), w = h * ratio
+    if (w > maxW) { w = maxW; h = w / ratio }
+    if (h > maxH) { h = maxH; w = h * ratio }
+    return { w: Math.round(w), h: Math.round(h) }
+  }
   const edge = theme === 'dark'
     ? 'border-white/10 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] hover:shadow-[0_18px_40px_-14px_rgba(59,130,246,0.45)]'
     : 'border-ink-900/10 hover:border-ink-900/20 hover:shadow-lift-light'
-  const box = lg ? 'h-24 px-6 rounded-2xl' : 'h-[72px] px-5 rounded-xl'
-  const width = fluid ? 'w-full' : lg ? 'w-56' : 'w-44'
+  const box = sm ? 'h-14 px-4 rounded-xl' : lg ? 'h-24 px-6 rounded-2xl' : 'h-[72px] px-5 rounded-xl'
+  const width = fluid ? 'w-full' : sm ? 'w-40' : lg ? 'w-56' : 'w-44'
 
   return (
     <div
@@ -31,7 +42,9 @@ export default function BrandMark({ brand, theme = 'dark', fluid, size = 'md' }:
           alt={brand.name}
           loading="lazy"
           onError={() => setBroken(true)}
-          className={`${lg ? 'max-h-14' : 'max-h-11'} max-w-full object-contain opacity-80 grayscale transition-all duration-500 group-hover/brand:opacity-100 group-hover/brand:grayscale-0 ${brand.bg === 'dark' ? 'invert hue-rotate-180' : ''}`}
+          onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth && i.naturalHeight) setDims(fit(i.naturalWidth / i.naturalHeight)) }}
+          style={dims ? { width: dims.w, height: dims.h } : undefined}
+          className={`${dims ? '' : sm ? 'max-h-8' : lg ? 'max-h-14' : 'max-h-11'} max-w-full object-contain opacity-80 grayscale transition-all duration-500 group-hover/brand:opacity-100 group-hover/brand:grayscale-0 ${brand.bg === 'dark' ? 'invert hue-rotate-180' : ''}`}
         />
       ) : (
         <span className="text-center text-[13px] font-semibold leading-tight tracking-[0.01em] text-ink-900/60 transition-colors group-hover/brand:text-ink-900">

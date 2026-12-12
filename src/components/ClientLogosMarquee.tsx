@@ -6,12 +6,12 @@ function Row({ items, reverse }: { items: Brand[]; reverse?: boolean }) {
   const doubled = [...items, ...items]
   return (
     <div
-      className="flex w-max items-center gap-5 py-3 marquee-pause"
+      className="flex w-max items-center gap-3 py-1.5 marquee-pause"
       style={{ animation: `marquee ${reverse ? 46 : 40}s linear infinite ${reverse ? 'reverse' : ''}` }}
     >
       {doubled.map((b, i) => (
         <div key={`${b.slug}-${i}`} className="shrink-0">
-          <BrandMark brand={b} size="lg" />
+          <BrandMark brand={b} size="sm" />
         </div>
       ))}
     </div>
@@ -45,13 +45,23 @@ export default function ClientLogosMarquee() {
         </p>
       </div>
 
-      {/* Mask fades the rows into the background instead of painting a dark band over the white tiles. */}
-      <div
-        className="space-y-3"
-        style={{ maskImage: 'linear-gradient(to right, transparent, #000 3%, #000 97%, transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, #000 3%, #000 97%, transparent)' }}
-      >
-        <div className="overflow-hidden"><Row items={list.slice(0, mid)} /></div>
-        <div className="overflow-hidden"><Row items={list.slice(mid)} reverse /></div>
+      <div className="container-xl">
+        {/* Glass panel holds the rows so the strip reads as one composed block. */}
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.015] p-5 shadow-[0_30px_80px_-40px_rgba(37,99,235,0.45)] md:p-7">
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-2/3 -translate-x-1/2 rounded-full bg-brand-blue/20 blur-3xl" />
+          <div className="relative mb-5 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+            <span>Selected clients</span>
+            <span>GCC · East Africa</span>
+          </div>
+          {/* Mask fades the rows at the panel edges. */}
+          <div
+            className="relative space-y-2.5"
+            style={{ maskImage: 'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)' }}
+          >
+            <div className="overflow-hidden"><Row items={list.slice(0, mid)} /></div>
+            <div className="overflow-hidden"><Row items={list.slice(mid)} reverse /></div>
+          </div>
+        </div>
       </div>
     </section>
   )
