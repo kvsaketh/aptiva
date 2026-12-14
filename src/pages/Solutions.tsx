@@ -157,7 +157,7 @@ function Thesis() {
               relationships and drives durable recurring revenue.
             </p>
             <div className="th-item mt-9 flex flex-wrap gap-4">
-              <a href="#content-trust" className="btn-primary-blue group"><span>Browse the portfolio</span><IconArrowRight className="relative z-10 h-4 w-4" /></a>
+              <a href="#content-trust" onClick={(e) => { e.preventDefault(); document.getElementById('content-trust')?.scrollIntoView({ behavior: 'smooth' }) }} className="btn-primary-blue group"><span>Browse the portfolio</span><IconArrowRight className="relative z-10 h-4 w-4" /></a>
               <a href="#/services" className="btn-ghost group">How we deliver<IconArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
             </div>
           </Reveal>
@@ -398,6 +398,7 @@ function PortfolioBreakdown() {
               <a
                 key={b.label}
                 href={`#${b.anchor}`}
+                onClick={(e) => { e.preventDefault(); document.getElementById(b.anchor)?.scrollIntoView({ behavior: 'smooth' }) }}
                 className="bd-card group relative flex flex-col justify-between overflow-hidden border border-white/10 bg-white/[0.03] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/25"
               >
                 <span className={`${b.accent === 'blue' ? 'icon-tile-blue' : 'icon-tile'} mb-6 h-12 w-12`}><Icon className="h-5 w-5 text-white/85" /></span>

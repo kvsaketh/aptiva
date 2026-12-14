@@ -197,7 +197,7 @@ function EcosystemIntro({ flagship }: { flagship: Brand[] }) {
               commercial terms and a single point of ownership across cloud, content, AI and security.
             </p>
             <div className="intro-item mt-9 flex flex-wrap gap-4">
-              <a href="#domains" className="btn-primary"><span>Explore the alliance domains</span><IconArrowRight className="relative z-10 h-4 w-4" /></a>
+              <a href="#domains" onClick={(e) => { e.preventDefault(); document.getElementById('domains')?.scrollIntoView({ behavior: 'smooth' }) }} className="btn-primary"><span>Explore the alliance domains</span><IconArrowRight className="relative z-10 h-4 w-4" /></a>
               <a href="#/services" className="btn-ghost group">See how we deliver<IconArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
             </div>
           </Reveal>

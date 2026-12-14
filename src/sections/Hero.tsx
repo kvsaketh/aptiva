@@ -36,7 +36,9 @@ export default function Hero() {
     camera.position.set(0, 1.4, 9)
     camera.lookAt(0, 0, 0)
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
+    let renderer: THREE.WebGLRenderer
+    // No WebGL (GPU off, some corporate VMs): skip the background instead of blanking the whole page
+    try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true }) } catch { return }
     renderer.setSize(mount.clientWidth, mount.clientHeight)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     Object.assign(renderer.domElement.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' })
