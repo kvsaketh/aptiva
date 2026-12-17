@@ -38,6 +38,7 @@ import { backlogA } from './backlog-a'
 import { backlogB } from './backlog-b'
 import { backlogC } from './backlog-c'
 import { news } from './news'
+import { gitexLessons } from './gitex-lessons'
 
 const AUTHOR = 'Aptiva AI & Automation Practice'
 
@@ -334,7 +335,7 @@ const upcoming: ScheduledArticle[] = [
 ]
 
 // Back-dated library (May–Oct 2026, 3 a month) plus the scheduled run.
-export const scheduledArticles: ScheduledArticle[] = [...backlogA, ...backlogB, ...backlogC, ...upcoming]
+export const scheduledArticles: ScheduledArticle[] = [...backlogA, ...backlogB, ...backlogC, ...upcoming, ...gitexLessons]
 
 /** Articles whose publish time has passed, newest first. */
 export function publishedArticles(now = Date.now()) {
